@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lavender: #B84BD6;
+  --color-violet: #9638B8;
+  --color-lilac: #E8C8F2;
+  --color-lilac-soft: #F7ECFB;
+  --color-turquoise: #1599A9;
+  --color-turquoise-soft: #E5F5F7;
+  --color-blush: #F8DDEB;
+  --color-blush-soft: #FDF2F7;
+  --color-cream: #FFF9EF;
+  --color-ivory: #FFFFF0;
+  --color-sage: #B8C9AD;
+  --color-sage-soft: #EFF4EC;
+  --color-plum: #403447;
+  --color-plum-soft: #63536B;
+  --color-plum-muted: #84748C;
+
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-script: "Caveat", cursive;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ivory);
+    color: var(--color-plum);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-plum);
+    overflow-x: clip;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(232, 200, 242, 0.22) 0%, transparent 42%),
+      radial-gradient(circle at 88% 42%, rgba(248, 221, 235, 0.22) 0%, transparent 38%),
+      radial-gradient(circle at 22% 85%, rgba(184, 201, 173, 0.16) 0%, transparent 40%);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    color: var(--color-plum);
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background-color: var(--color-lilac);
+    color: var(--color-plum);
+  }
+}
+
+/* Handmade editorial stitched divider */
+.stitch-divider {
+  position: relative;
+  height: 1px;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(150, 56, 184, 0.35) 0,
+    rgba(150, 56, 184, 0.35) 7px,
+    transparent 7px,
+    transparent 13px
+  );
+}
+
+.stitch-divider-sage {
+  height: 1px;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(184, 201, 173, 0.85) 0,
+    rgba(184, 201, 173, 0.85) 7px,
+    transparent 7px,
+    transparent 13px
+  );
+}
+
+/* Subtle stitched border frame for boutique cards & portraits */
+.stitch-frame {
+  position: relative;
+}
+.stitch-frame::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 1.5px dashed rgba(184, 75, 214, 0.32);
+  border-radius: inherit;
+  pointer-events: none;
+  transition: border-color 0.35s ease;
+}
+
+/* Scroll reveal (gentle & natural, disabled under reduced motion) */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 80ms; }
+.reveal-delay-2 { transition-delay: 160ms; }
+.reveal-delay-3 { transition-delay: 240ms; }
+
+/* Navigation underline slide */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background-color: var(--color-turquoise);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 999px;
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Hide scrollbars cleanly for horizontal pills/carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Soft linen dots for editorial accents */
+.yarn-dots {
+  background-image: radial-gradient(rgba(184, 75, 214, 0.14) 1.25px, transparent 1.25px);
+  background-size: 16px 16px;
+}
+
+@keyframes gentle-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-modal-in {
+  animation: gentle-fade-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-modal-in {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
